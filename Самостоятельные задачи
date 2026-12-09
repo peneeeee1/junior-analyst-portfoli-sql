@@ -1,0 +1,5 @@
+with rank as(Select item_id,row_number() over(partition by klient_id order by sale_data) as rank from shema.check)
+select item_name,rank, count(item_name)
+from rank as r
+left join shema.items as i on r.item_id = i.item_id and rank <= 2
+group by item_name,rank
