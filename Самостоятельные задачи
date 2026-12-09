@@ -1,5 +1,11 @@
-with rank as(Select item_id,row_number() over(partition by klient_id order by sale_data) as rank from shema.check)
-select item_name,rank, count(item_name)
+with rank as(Select item_id,row_number() over(partition by klient_id order by sale_data) as rank from shema.check),
+wirh gr by as(select item_name,rank, count(item_name),
 from rank as r
 left join shema.items as i on r.item_id = i.item_id and rank <= 2
 group by item_name,rank
+order by 1,2)
+select *, lag() over.../over() AS share
+from gr
+order by share
+
+нужно количество ранк 1 количестворанк 2 и соотношение по которому видно где больший пробел 
