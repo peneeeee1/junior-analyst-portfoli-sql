@@ -1,11 +1,23 @@
-with rank as(Select item_id,row_number() over(partition by klient_id order by sale_data) as rank from shema.check),
-wirh gr by as(select item_name,rank, count(item_name),
-from rank as r
-left join shema.items as i on r.item_id = i.item_id and rank <= 2
-group by item_name,rank
-order by 1,2)
-select *, lag() over.../over() AS share
-from gr
-order by share
+WITH rnk AS (
+    SELECT klient_id, item_id,
+           ROW_NUMBER() OVER (PARTITION BY klient_id ORDER BY sale_data) AS rn
+    FROM shema."check"
+),
+gr AS (
+    SELECT i.item_name, r.rn, COUNT(r.item_id) AS cnt
+    FROM rnk AS r
+    LEFT JOIN shema.items AS i ON r.item_id = i.item_id
+    WHERE r.rn <= 2
+    GROUP BY i.item_name, r.rn
+)
+SELECT item_name, rn, cnt,
+       ROUND(cnt::numeric / LAG(cnt) OVER (PARTITION BY item_name ORDER BY rn), 2) AS relation
+FROM gr
+ORDER BY item_name, rn;
 
-нужно количество ранк 1 количестворанк 2 и соотношение по которому видно где больший пробел 
+
+Когда трюк «фильтр в JOIN ради экономии» реально работает:
+INNER JOIN — там ON действительно отсеивает строки, и предикат по любой таблице уменьшает объём соединения.
+LEFT JOIN, но фильтр по правой таблице — LEFT JOIN items i ON r.item_id = i.item_id AND i.category = 'food' законно оставляет все строки слева, меняя лишь то, чем дополнять правую сторону.
+
+иначе строки остаются а качество данных хуже,из-за null
