@@ -1,0 +1,19 @@
+Задачи SQL от  Biocad-одной из крупнейших биотехнологических компаний (реальные данные БД - Schedule - https://sql-academy.org/ru/sandbox)
+
+Задача 1:
+Найти фамилию и имя ученика с неуказанным отчеством и у которого в расписании  есть занятие с учителем Моисеевым Богданом Романовичем
+Решение:
+
+WITH filter AS (                                
+    SELECT first_name, last_name, id
+    FROM Student
+    WHERE middle_name IS NULL
+)
+SELECT f.first_name, f.last_name
+FROM filter AS f
+JOIN Student_in_class AS s ON f.id = s.student   'join вместо left join для читаемости'
+JOIN Class AS c ON s.class = c.id
+JOIN Schedule AS sh ON c.id = sh.class
+JOIN Teacher AS t ON sh.teacher = t.id
+WHERE t.last_name = 'Моисеев'
+  AND t.first_name = 'Богдан';
