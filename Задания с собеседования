@@ -1,4 +1,4 @@
-Задачи SQL от  Biocad-одной из крупнейших биотехнологических компаний (реальные данные БД - Schedule - https://sql-academy.org/ru/sandbox)
+Задачи SQL от  Biocad-одной из крупнейших биотехнологических компаний (реальные данные - https://sql-academy.org/ru/sandbox)
 
 Задача 1:
 Найти фамилию и имя ученика с неуказанным отчеством и у которого в расписании  есть занятие с учителем Моисеевым Богданом Романовичем
@@ -15,5 +15,37 @@ JOIN Student_in_class AS s ON f.id = s.student   'join вместо left join д
 JOIN Class AS c ON s.class = c.id
 JOIN Schedule AS sh ON c.id = sh.class
 JOIN Teacher AS t ON sh.teacher = t.id
-WHERE t.last_name = 'Моисеев'
-  AND t.first_name = 'Богдан';
+WHERE t.last_name = 'Moiseev'
+  AND t.first_name = 'Bogdan';
+
+
+Задача 2
+
+Найти уроки на которых у учителя Андрея Евсеева будет больше одного  класса. В результате вывести дату,начало урока,конец
+урока, порядковый номер урока, количество классов на одном уроке.
+
+Решение:
+Набросок:
+SELECT дата, начало урока, конец урока,номер урока,количетсво классов на уроке
+FROM Student 
+where классов больше 1  и учитель андрей евсеев
+
+Готовый код:
+WITH teacher_filter AS (
+    SELECT id
+    FROM Teacher
+    WHERE first_name = 'Andrej'
+      AND last_name  = 'Evseev'
+)
+SELECT
+    s.date,
+    start_pair
+    end_pair
+    number_pair,
+    COUNT(DISTINCT s.class) AS classes_on_lesson
+FROM teacher_filter f
+JOIN Schedule s ON s.teacher = f.id
+GROUP BY s.date, number_pair, start_pair,end_pair
+HAVING COUNT(DISTINCT s.class) > 1
+ORDER BY s.date, s.number_pair;
+
