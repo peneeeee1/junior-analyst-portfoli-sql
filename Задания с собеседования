@@ -64,5 +64,19 @@ SELECT
 count(c.id)
 FROM class_filter c
 JOIN Schedule s ON c.id = s.class
-where s.date >= '2019-08-01' AND s.date < '2019-09-01'
+where s.date >= '2019-08-01' AND s.date < '2019-09-01' --диапазаон для индекса 
 
+Задача 4:
+
+Вывести полный список студентов и учителей вместе с указанием вида(student или teacher)
+
+Решение:
+SELECT Student.first_name, Student.middle_name, Student.last_name, 'student' AS name
+FROM Student
+UNION ALL
+SELECT Teacher.first_name, Teacher.middle_name, Teacher.last_name, 'Teacher' AS name
+FROM Teacher;
+
+Задача 5:
+
+Посчитать сколько часов занимают занятия языками по расписанию,сгруппировать по предмету и классу ,округлить кол. часов до 1 знака.
