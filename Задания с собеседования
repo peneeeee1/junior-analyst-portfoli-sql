@@ -64,5 +64,5 @@ SELECT
 count(c.id)
 FROM class_filter c
 JOIN Schedule s ON c.id = s.class
-where DATE_TRUNC('month',date) = '2019.08.01'
+where s.date >= '2019-08-01' AND s.date < '2019-09-01'
 
