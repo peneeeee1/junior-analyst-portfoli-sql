@@ -49,3 +49,20 @@ GROUP BY s.date, number_pair, start_pair,end_pair
 HAVING COUNT(DISTINCT s.class) > 1
 ORDER BY s.date, s.number_pair;
 
+
+Задача 3 
+Сколько в расписании уроков в августе 2019 у классов с буквой А в названии?
+
+Решение:
+
+WITH class_filter AS (
+    SELECT id
+    FROM Class
+    WHERE name like '%A'
+)
+SELECT
+count(c.id)
+FROM class_filter c
+JOIN Schedule s ON c.id = s.class
+where DATE_TRUNC('month',date) = '2019.08.01'
+
