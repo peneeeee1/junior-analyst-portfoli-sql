@@ -80,3 +80,12 @@ FROM Teacher;
 Задача 5:
 
 Посчитать сколько часов занимают занятия языками по расписанию,сгруппировать по предмету и классу ,округлить кол. часов до 1 знака.
+
+
+with Subject_filter as
+(select Subject.id from Subject where name LIKE '%language' )
+SELECT
+ROUND(SUM(EXTRACT(EPOCH FROM end_pair-start_pair)) / 3600, 1) AS hours
+FROM Subject_filter f
+join Schedule s on f.id = s.subject
+join Timepair t on s.number_pair = t.id
